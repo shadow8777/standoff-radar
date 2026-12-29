@@ -151,9 +151,9 @@ static void* radarWorker(void*) {
     // Wait for UnityFramework, then bind il2cpp_* and start ticking.
     void* handle = nullptr;
     for (int i = 0; i < 900 && !handle; i++) {
-        handle = dlopen("@executable_path/Frameworks/UnityFramework.framework/UnityFramework", RTLD_NOW | RTLD_GLOBAL)
-              || dlopen("UnityFramework", RTLD_NOW | RTLD_GLOBAL)
-              || dlopen(NULL, RTLD_LAZY);
+        if (!handle) handle = dlopen("@executable_path/Frameworks/UnityFramework.framework/UnityFramework", RTLD_NOW | RTLD_GLOBAL);
+        if (!handle) handle = dlopen("UnityFramework", RTLD_NOW | RTLD_GLOBAL);
+        if (!handle) handle = dlopen(NULL, RTLD_LAZY);
         if (!handle) usleep(100 * 1000);
     }
     if (!handle) return nullptr;
