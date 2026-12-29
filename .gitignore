@@ -1,0 +1,10 @@
+# Cloned upstream repos (re-cloned by the workflow)
+Cyanide-terminus/
+StandoffCheat/
+
+# Build outputs
+radar/standoff/build/
+
+# Python
+__pycache__/
+*.pyc

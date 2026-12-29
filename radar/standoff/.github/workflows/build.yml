@@ -1,0 +1,27 @@
+name: Build Standoff 2 Radar
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - "radar/standoff/**"
+
+jobs:
+  build:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          submodules: recursive
+      - name: Clone Cyanide + StandoffCheat
+        run: |
+          git clone --depth 1 https://github.com/kolbicz/Cyanide-terminus.git Cyanide-terminus
+          git clone --depth 1 https://github.com/jigganigs22-code/StandoffCheat.git StandoffCheat
+      - name: Build
+        run: bash radar/standoff/build.sh
+      - name: Upload artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: standoff-radar
+          path: |
+            radar/standoff/build/libgamedata.dylib
+            radar/standoff/build/Injector
