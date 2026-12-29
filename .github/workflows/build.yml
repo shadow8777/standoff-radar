@@ -19,6 +19,19 @@ jobs:
           git clone --depth 1 https://github.com/kolbicz/Cyanide-terminus.git Cyanide-terminus
           git clone --depth 1 https://github.com/jigganigs22-code/StandoffCheat.git StandoffCheat
 
+      - name: Patch libgrabkernel2 (global NSArray literal)
+        run: |
+          python3 - <<'PY'
+          import pathlib
+          p = pathlib.Path("Cyanide-terminus/Cyanide/terminus/third_party/libgrabkernel2/src/appledb.m")
+          s = p.read_text()
+          s = s.replace(
+            'NSArray *hostsNeedingAuth = @[@"adcdownload.apple.com", @"download.developer.apple.com", @"developer.apple.com"];',
+            'static NSArray *hostsNeedingAuth(void) { static NSArray *hosts = nil; static dispatch_once_t onceToken; dispatch_once(&onceToken, ^{ hosts = @[@"adcdownload.apple.com", @"download.developer.apple.com", @"developer.apple.com"]; }); return hosts; }')
+          s = s.replace('[hostsNeedingAuth containsObject:', '[hostsNeedingAuth() containsObject:')
+          p.write_text(s)
+          PY
+
       - name: Install ldid
         run: brew install ldid || brew upgrade ldid
 
