@@ -26,6 +26,7 @@ $CLANG -x objective-c -arch "$ARCH" -isysroot "$SDK" -miphoneos-version-min="$MI
   -fobjc-arc -fobjc-runtime=ios -O2 -Wno-nullability-completeness \
   -I"$CY" -I"$CY/kexploit" -I"$CY/TaskRop" \
   -I"$CY/terminus/sources/krw" -I"$CY/terminus/sources/kaslr" \
+  -I"$CY/research" \
   -I"$CY/terminus/third_party/libgrabkernel2/include" \
   -I"$CY/terminus/third_party/partial/include" \
   -framework Foundation -framework UIKit \
