@@ -27,7 +27,7 @@ jobs:
           s = p.read_text()
           s = s.replace(
             'NSArray *hostsNeedingAuth = @[@"adcdownload.apple.com", @"download.developer.apple.com", @"developer.apple.com"];',
-            'static NSArray *hostsNeedingAuth(void) { static NSArray *hosts = nil; static dispatch_once_t onceToken; dispatch_once(&onceToken, ^{ hosts = @[@"adcdownload.apple.com", @"download.developer.apple.com", @"developer.apple.com"]; }); return hosts; }')
+            '#include <pthread.h>\nstatic NSArray *hostsNeedingAuth(void) { static NSArray *hosts = nil; static pthread_once_t once = PTHREAD_ONCE_INIT; static void init(void) { hosts = @[@"adcdownload.apple.com", @"download.developer.apple.com", @"developer.apple.com"]; } pthread_once(&once, init); return hosts; }')
           s = s.replace('[hostsNeedingAuth containsObject:', '[hostsNeedingAuth() containsObject:')
           p.write_text(s)
           PY
