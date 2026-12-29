@@ -1,6 +1,5 @@
 //  radar_config.h — Standoff 2 radar: edit only this file.
 #pragma once
-#include <cstdint>
 
 // Process name inside RemoteCall init_remote_call() (game app).
 #define GAME_PROCESS_NAME "Standoff2"
